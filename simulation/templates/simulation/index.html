@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Evolution Simulation</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: #1a1a2e;
+            color: #eee;
+            font-family: sans-serif;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            overflow: hidden;
+        }
+        #controls {
+            background: #16213e;
+            padding: 12px 20px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px 20px;
+            border-bottom: 2px solid #0f3460;
+            flex-shrink: 0;
+        }
+        #controls label {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 14px;
+        }
+        #controls input[type="range"] {
+            width: 100px;
+            cursor: pointer;
+        }
+        #controls .value {
+            min-width: 30px;
+            text-align: center;
+            font-weight: bold;
+            color: #e94560;
+        }
+        #applyBtn {
+            background: #e94560;
+            border: none;
+            color: white;
+            padding: 6px 18px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+        #applyBtn:hover { background: #c73b54; }
+        #canvas-container {
+            flex: 1;
+            position: relative;
+            background: #0f0f1f;
+            overflow: hidden;
+        }
+        #simCanvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+            background: #0f0f1f;
+        }
+    </style>
+</head>
+<body>
+    <div id="controls">
+        <label>Speed <input type="range" id="speedSlider" min="0.2" max="3.0" step="0.1" value="1.0"><span class="value" id="speedValue">1.0</span></label>
+        <label>Food <input type="range" id="foodSlider" min="10" max="150" step="5" value="50"><span class="value" id="foodValue">50</span></label>
+        <label>Food Energy <input type="range" id="foodEnergySlider" min="10" max="80" step="5" value="30"><span class="value" id="foodEnergyValue">30</span></label>
+        <label>Metabolism <input type="range" id="metabolismSlider" min="0.02" max="0.4" step="0.01" value="0.15"><span class="value" id="metabolismValue">0.15</span></label>
+        <label>Offspring <input type="range" id="offspringSlider" min="1" max="4" step="1" value="4"><span class="value" id="offspringValue">4</span></label>
+        <label>Repro Threshold <input type="range" id="reproSlider" min="60" max="250" step="10" value="120"><span class="value" id="reproValue">120</span></label>
+        <label>Parent Keep <input type="range" id="parentKeepSlider" min="20" max="150" step="5" value="50"><span class="value" id="parentKeepValue">50</span></label>
+        <button id="applyBtn">Apply</button>
+    </div>
+    <div id="canvas-container">
+        <canvas id="simCanvas"></canvas>
+    </div>
+    {% load static %}
+    <script type="module" src="{% static 'simulation/main.js' %}"></script>
+</body>
+</html>
